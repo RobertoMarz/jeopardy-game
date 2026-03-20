@@ -13,7 +13,15 @@ header h1 {
     margin-top: 20px;
 }
 
-.welcomeMessage {
+h2 {
+    font-family: 'Bree Serif', serif;
+    color: #f5db37;
+    text-align: center;
+    font-size: 1.5em;
+    margin: 0;
+}
+
+.welcomeMessage, .howToPlayScreen p {
     text-align: center;
     font-size: 0.8em;
     color: #f5db37;
@@ -33,12 +41,65 @@ header h1 {
 
 }
 
-.mainScreenButtons button {
+.howToPlayScreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    top: 20px;
+    left: 20px;
+}
+
+.mainScreenButtons button, #backButton {
     background-color: #115ff4;
     color: #f5db37;
     border-color: black;
     border-radius: 5px;
     padding: 15px 30px;
     font-size: 1.2em;
-    
+}
+
+.categoryScreen button {
+    background-color: #115ff4;
+    color: #f5db37;
+    border-color: black;
+    border-radius: 5px;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    width: 300px;
+}
+
+.categoryScreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+#app {
+    position: relative;
+    overflow: hidden;
+    height: 100vh;
+}
+
+.mainScreen, .howToPlayScreen, .categoryScreen, .questionScreen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s ease;
+}
+
+.active {
+    transform: translateX(0);
+}
+
+.inactive {
+    transform: translateX(100%);
+}
+
+.exitLeft {
+    transform: translateX(-100%);
 }

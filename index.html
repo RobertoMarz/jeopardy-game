@@ -15,15 +15,36 @@
         <h1>JEOPARDY!</h1>
     </header>
     <main id="app">
-        <p class="welcomeMessage">
-            Welcome to Jeopardy!, the classic quiz game show where contestants answer questions in various categories to earn points. Start a new game or load a saved game to begin!
-        </p>
-        <div class="mainScreenButtons">
-            <button id="newGame">New Game</button>
-            <button id="loadGame">Load Game</button>
-            <button id="howToPlay">How to Play</button>
+        <div class="mainScreen active">
+            <p class="welcomeMessage">
+                Welcome to Jeopardy!, the classic quiz game show where contestants answer questions in various categories to earn
+                points. Start a new game or load a saved game to begin!
+            </p>
+            <div class="mainScreenButtons">
+                <button id="newGame">New Game</button>
+                <button id="loadGame">Load Game</button>
+                <button id="howToPlay">How to Play</button>
+            </div>
         </div>
+
+        <div class="howToPlayScreen inactive">
+            <h2>How to Play</h2>
+            <p>
+                In Jeopardy!, players take turns selecting questions from a game board that consists of various categories and point values. Each question is worth a certain number of points, and players must answer the question correctly to earn those points. The player with the most points at the end of the game wins!
+            </p>
+            <button id="backButton">Back</button>
+        </div>
+
+        <div class="categoryScreen inactive">
+
+        </div>
+
+        <div class="questionScreen inactive">
+        
+        </div>
+        
     </main>
 </body>
+<script src="https://unpkg.com/axios/dist/axios.js"></script>
 <script src="script.js"></script>
 </html>
