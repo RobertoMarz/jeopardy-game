@@ -3,6 +3,7 @@ body {
     background-color: #123f77;
     margin: 0;
     padding: 0;
+    overflow:hidden;
 }
 
 header h1 {
@@ -28,6 +29,12 @@ h2 {
     margin: 20px 20px;
     max-width: 600px;
     
+}
+
+.mainScreen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .mainScreenButtons {
@@ -69,7 +76,25 @@ h2 {
     width: 300px;
 }
 
+.questionScreen button {
+    background-color: #115ff4;
+    color: #f5db37;
+    border-color: black;
+    border-radius: 5px;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    width: 300px;
+}
+
 .categoryScreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.questionScreen {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -80,7 +105,7 @@ h2 {
 #app {
     position: relative;
     overflow: hidden;
-    height: 100vh;
+    min-height: 100vh;
 }
 
 .mainScreen, .howToPlayScreen, .categoryScreen, .questionScreen {
@@ -102,4 +127,9 @@ h2 {
 
 .exitLeft {
     transform: translateX(-100%);
+}
+
+.completedClue {
+    text-decoration: line-through;
+    opacity: 0.6;
 }

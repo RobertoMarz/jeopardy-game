@@ -20,7 +20,7 @@ newGameButton.addEventListener('click', async (e) => {
 });
 loadGameButton.addEventListener('click', (e) => {
     e.preventDefault();
-    alert('Load Game button clicked!');
+    alert('This feature is not yet implemented. Please start a new game.');
 }
 );
 
@@ -140,7 +140,7 @@ function createCategoryButtons() {
         const categoryButton = document.createElement('button');
         categoryButton.textContent = category.title;
         categoryButton.addEventListener('click', () => {
-            alert(`Category: ${category.title}`);
+            createQuestionButtons(category);
         });
         categoryScreen.appendChild(categoryButton);
     });
@@ -150,4 +150,67 @@ function createCategoryButtons() {
     categoryScreen.classList.add('active');
     mainScreen.classList.remove('active');
     mainScreen.classList.add('exitLeft');
+}
+
+function createQuestionButtons(category) {
+    // Clear out the question screen before adding the new buttons.
+    questionScreen.replaceChildren();
+
+
+    // Create a title for the question screen and add it to the question screen.
+    const questionTitle = document.createElement('h2');
+    questionTitle.textContent = 'Select a Value:';
+    questionScreen.appendChild(questionTitle);
+
+    // Create a button for each clue in the category and add it to the question screen.
+    category.clues.forEach(clue => {
+        // State variable to keep track of what should be displayed on the button.
+        let buttonState = 0;
+        const questionButton = document.createElement('button');
+        questionButton.textContent = clue.value;
+        // If the clue has already been completed, disable the button.
+        if (clue.completed) {
+            questionButton.disabled = true;
+            questionButton.classList.add('completedClue');
+        }
+        // When the button is clicked, update the text on the button to show the question.
+        questionButton.addEventListener('click', () => {
+            //Change text from value to question.
+            if (buttonState === 0) {
+                questionButton.textContent = clue.question;
+                buttonState++;
+            }
+            //change text from question to answer.
+            else if (buttonState === 1) {
+                questionButton.textContent = clue.answer;
+                buttonState++;
+            }
+            // Change text from answer back to value and mark the clue as completed.
+            else if (buttonState === 2) {
+                questionButton.textContent = clue.value;
+                clue.completed = true;
+                questionScreen.classList.remove('active');
+                questionScreen.classList.add('inactive');
+                categoryScreen.classList.remove('exitLeft');
+                categoryScreen.classList.add('active');
+            }
+        });
+        questionScreen.appendChild(questionButton);
+    });
+    // Create a back to categories button and add it to the question screen.
+    const backToCategoriesButton = document.createElement('button');
+    backToCategoriesButton.textContent = 'Back to Categories';
+    backToCategoriesButton.addEventListener('click', () => {
+        questionScreen.classList.remove('active');
+        questionScreen.classList.add('inactive');
+        categoryScreen.classList.remove('exitLeft');
+        categoryScreen.classList.add('active');
+    });
+    questionScreen.appendChild(backToCategoriesButton);
+
+    // Show the question screen and hide the category screen.
+    questionScreen.classList.remove('inactive');
+    questionScreen.classList.add('active');
+    categoryScreen.classList.remove('active');
+    categoryScreen.classList.add('exitLeft');
 }
