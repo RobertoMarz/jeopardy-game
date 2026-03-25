@@ -15,12 +15,14 @@
         <h1>JEOPARDY!</h1>
     </header>
     <main id="app">
+        <!-- Main screen -->
         <div class="mainScreen active">
             <p class="welcomeMessage">
                 Welcome to Jeopardy!, the classic quiz game show where contestants answer questions in various categories to earn
                 points. Start a new game or load a saved game to begin!
             </p>
             <div class="mainScreenButtons">
+                <!-- Main screen buttons container -->
                 <button id="newGame">New Game</button>
                 <button id="loadGame">Load Game</button>
                 <button id="howToPlay">How to Play</button>
@@ -28,6 +30,7 @@
         </div>
 
         <div class="howToPlayScreen inactive">
+            <!-- How to play screen -->
             <h2>How to Play</h2>
             <p>
                 In Jeopardy!, players take turns selecting questions from a game board that consists of various categories and point values. Each question is worth a certain number of points, and players must answer the question correctly to earn those points. The player with the most points at the end of the game wins!
@@ -36,11 +39,26 @@
         </div>
 
         <div class="categoryScreen inactive">
-
+            <!-- Empty Category Screen -->
         </div>
 
         <div class="questionScreen inactive">
         
+        </div>
+
+        <div class="finalJeopardyScreen inactive">
+            <!-- Final Jeopardy Screen -->
+            <h2>
+                Congratulations!
+            </h2>
+            <p>
+                You have completed the game!
+            </p>
+            <button id="backToMain">Back to Main Menu</button>
+        </div>
+
+        <div id="spinner" class="hidden">
+            <div class="loader"></div>
         </div>
         
     </main>

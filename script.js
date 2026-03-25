@@ -2,21 +2,29 @@ const newGameButton = document.querySelector('#newGame');
 const loadGameButton = document.querySelector('#loadGame');
 const howToPlayButton = document.querySelector('#howToPlay');
 const backButton = document.querySelector('#backButton');
+const backToMainButton = document.querySelector('#backToMain');
 const app = document.querySelector('#app');
+const spinner = document.querySelector('#spinner');
 const mainScreen = document.querySelector('.mainScreen');
 const categoryScreen = document.querySelector('.categoryScreen');
 const questionScreen = document.querySelector('.questionScreen');
 const howToPlayScreen = document.querySelector('.howToPlayScreen');
+const finalJeopardyScreen = document.querySelector('.finalJeopardyScreen');
 const API_URL = "https://rithm-jeopardy.herokuapp.com/api/";
 const NUMBER_OF_CATEGORIES = 6;
 const NUMBER_OF_CLUES_PER_CATEGORY = 5;
+let clueInProgress = false;
 let categories = [];
 
 newGameButton.addEventListener('click', async (e) => {
     e.preventDefault();
-    await setUpGame();
-    createCategoryButtons();
-
+    spinner.classList.remove('hidden');
+    try {
+        await setUpGame();
+        createCategoryButtons();
+    } finally {
+        spinner.classList.add('hidden');
+    }
 });
 loadGameButton.addEventListener('click', (e) => {
     e.preventDefault();
@@ -40,6 +48,22 @@ backButton.addEventListener('click', (e) => {
     howToPlayScreen.classList.remove('active');
     howToPlayScreen.classList.add('inactive');
     mainScreen.classList.remove('exitLeft');
+    mainScreen.classList.add('active');
+});
+
+backToMainButton.addEventListener('click', (e) => {
+    e.preventDefault();
+    categories = [];
+    // Move the final jeopardy, category, and question screens out and the main screen back in.
+    finalJeopardyScreen.classList.remove('active', 'exitLeft');
+    finalJeopardyScreen.classList.add('inactive');
+    categoryScreen.classList.remove('active', 'exitLeft');
+    categoryScreen.classList.add('inactive');
+    questionScreen.classList.remove('active', 'exitLeft');
+    questionScreen.classList.add('inactive');
+    howToPlayScreen.classList.remove('active', 'exitLeft');
+    howToPlayScreen.classList.add('inactive');
+    mainScreen.classList.remove('inactive', 'exitLeft');
     mainScreen.classList.add('active');
 });
 
@@ -74,7 +98,8 @@ async function getCategoryData(categoryId) {
     const categoryWithClues = {
         id: categoryId,
         title: undefined,
-        clues: []
+        clues: [],
+        completed: false
     };
     // Get the category data from the API using the category id passed in.
     const response = await axios.get(`${API_URL}category`, {
@@ -124,6 +149,7 @@ async function setUpGame() {
         const categoryData = await getCategoryData(id);
         categories.push(categoryData);
     }
+  
 }
 
 function createCategoryButtons() {
@@ -143,13 +169,28 @@ function createCategoryButtons() {
             createQuestionButtons(category);
         });
         categoryScreen.appendChild(categoryButton);
+        if (category.completed) {
+            categoryButton.disabled = true;
+            categoryButton.classList.add('completedClue');
+        }
     });
+
+    const allCategoriesCompleted = categories.every(category => category.completed);
+
+    if (allCategoriesCompleted) {
+        categoryScreen.classList.remove('active');
+        categoryScreen.classList.add('exitLeft');
+        finalJeopardyScreen.classList.remove('inactive');
+        finalJeopardyScreen.classList.add('active');
+        return true;
+    }
 
     // Show the category screen and hide the main screen.
     categoryScreen.classList.remove('inactive');
     categoryScreen.classList.add('active');
     mainScreen.classList.remove('active');
     mainScreen.classList.add('exitLeft');
+    return false;
 }
 
 function createQuestionButtons(category) {
@@ -175,40 +216,50 @@ function createQuestionButtons(category) {
         }
         // When the button is clicked, update the text on the button to show the question.
         questionButton.addEventListener('click', () => {
-            //Change text from value to question.
+            if (buttonState === 0 && clueInProgress) {
+                return;
+            }
+
             if (buttonState === 0) {
+                clueInProgress = true;
                 questionButton.textContent = clue.question;
                 buttonState++;
             }
-            //change text from question to answer.
+
             else if (buttonState === 1) {
                 questionButton.textContent = clue.answer;
                 buttonState++;
             }
-            // Change text from answer back to value and mark the clue as completed.
+
             else if (buttonState === 2) {
                 questionButton.textContent = clue.value;
                 clue.completed = true;
+                clueInProgress = false;
+
+                const allCluesCompleted = category.clues.every(clue => clue.completed);
+                if (allCluesCompleted) {
+                    category.completed = true;
+                }
+
+                const gameOver = createCategoryButtons();
                 questionScreen.classList.remove('active');
-                questionScreen.classList.add('inactive');
-                categoryScreen.classList.remove('exitLeft');
-                categoryScreen.classList.add('active');
+
+                if (gameOver) {
+                    questionScreen.classList.add('exitLeft');
+                } 
+            
+                else {
+                    questionScreen.classList.add('inactive');
+                    categoryScreen.classList.remove('exitLeft');
+                    categoryScreen.classList.add('active');
+                }
             }
         });
         questionScreen.appendChild(questionButton);
     });
-    // Create a back to categories button and add it to the question screen.
-    const backToCategoriesButton = document.createElement('button');
-    backToCategoriesButton.textContent = 'Back to Categories';
-    backToCategoriesButton.addEventListener('click', () => {
-        questionScreen.classList.remove('active');
-        questionScreen.classList.add('inactive');
-        categoryScreen.classList.remove('exitLeft');
-        categoryScreen.classList.add('active');
-    });
-    questionScreen.appendChild(backToCategoriesButton);
 
     // Show the question screen and hide the category screen.
+    questionScreen.classList.remove('exitLeft');
     questionScreen.classList.remove('inactive');
     questionScreen.classList.add('active');
     categoryScreen.classList.remove('active');
