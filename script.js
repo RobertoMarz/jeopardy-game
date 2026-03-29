@@ -6,6 +6,9 @@ const backToMainButton = document.querySelector('#backToMain');
 const app = document.querySelector('#app');
 const spinner = document.querySelector('#spinner');
 const mainScreen = document.querySelector('.mainScreen');
+const desktopBoardScreen = document.querySelector('.desktopBoardScreen');
+const desktopBoardQuestion = document.querySelector('#desktopQuestion .question');
+const desktopQuestion = document.querySelector('#desktopQuestion');
 const categoryScreen = document.querySelector('.categoryScreen');
 const questionScreen = document.querySelector('.questionScreen');
 const howToPlayScreen = document.querySelector('.howToPlayScreen');
@@ -13,6 +16,8 @@ const finalJeopardyScreen = document.querySelector('.finalJeopardyScreen');
 const API_URL = "https://rithm-jeopardy.herokuapp.com/api/";
 const NUMBER_OF_CATEGORIES = 6;
 const NUMBER_OF_CLUES_PER_CATEGORY = 5;
+const fadeDuration = 350;
+const mobileSize = 900;
 let clueInProgress = false;
 let categories = [];
 
@@ -21,11 +26,24 @@ newGameButton.addEventListener('click', async (e) => {
     spinner.classList.remove('hidden');
     try {
         await setUpGame();
-        createCategoryButtons();
-    } finally {
+
+        mainScreen.classList.remove('active');
+        mainScreen.classList.add('exitLeft');
+
+        if (renderedLayout()) {
+            startDesktopGame();
+        } 
+        
+        else {
+            startMobileGame();
+        }
+    } 
+    
+    finally {
         spinner.classList.add('hidden');
     }
 });
+
 loadGameButton.addEventListener('click', (e) => {
     e.preventDefault();
     alert('This feature is not yet implemented. Please start a new game.');
@@ -65,6 +83,9 @@ backToMainButton.addEventListener('click', (e) => {
     howToPlayScreen.classList.add('inactive');
     mainScreen.classList.remove('inactive', 'exitLeft');
     mainScreen.classList.add('active');
+    desktopBoardScreen.classList.remove('active', 'exitLeft');
+    desktopBoardScreen.classList.add('inactive');
+    desktopQuestion.classList.add('hidden');
 });
 
 async function getCategoryIds() {
@@ -150,6 +171,88 @@ async function setUpGame() {
         categories.push(categoryData);
     }
   
+}
+
+function createDesktopBoard() {
+    // Clear out the desktop board screen before adding the new content.
+    desktopBoardScreen.replaceChildren();
+
+    // Create a column for each category and add it to the desktop board screen.
+    categories.forEach(category => {
+        const categoryColumn = document.createElement('div');
+        categoryColumn.classList.add('categoryColumn');
+        const categoryTitle = document.createElement('h2');
+
+        categoryTitle.textContent = category.title;
+        categoryColumn.appendChild(categoryTitle);
+        // Create a button for each clue in the category and add it to the category column.
+        category.clues.forEach(clue => {
+            const clueButton = document.createElement('button');
+            clueButton.textContent = clue.value;
+            // If the clue has already been completed, disable the button.
+            if (clue.completed) {
+                clueButton.disabled = true;
+                clueButton.classList.add('completedClue');
+            }
+            // When the button is clicked, create a question card for the clue and show the desktop question screen.
+            clueButton.addEventListener('click', () => {
+                createQuestionCard(clue, category);
+                desktopQuestion.classList.remove('hidden');
+            });
+
+            categoryColumn.appendChild(clueButton);
+        });
+
+        desktopBoardScreen.appendChild(categoryColumn);
+    });
+
+}
+
+function createQuestionCard(clue, category) {
+    // Clear out the desktop question screen before adding the new content.
+    desktopBoardQuestion.replaceChildren();
+    //State tracker for the question card
+    let cardState = 0;
+
+    const questionText = document.createElement('p');
+    questionText.textContent = clue.question;
+    desktopBoardQuestion.appendChild(questionText);
+
+    // When the question card is clicked, update the text on the card to show the answer, then mark the clue as completed and update the desktop board.
+    desktopBoardQuestion.onclick = () => {
+        if (cardState === 0) {
+            questionText.textContent = clue.answer;
+            cardState++;
+        }
+
+        else if (cardState === 1) {
+            clue.completed = true;
+
+            const allCluesCompleted = category.clues.every(clue => clue.completed);
+            if (allCluesCompleted) {
+                category.completed = true;
+            }
+
+            desktopQuestion.classList.add('hidden');
+
+            setTimeout(() => {
+                const allCategoriesCompleted = categories.every(category => category.completed);
+
+                if (allCategoriesCompleted) {
+                    desktopBoardScreen.classList.remove('active');
+                    desktopBoardScreen.classList.add('exitLeft');
+                    finalJeopardyScreen.classList.remove('inactive');
+                    finalJeopardyScreen.classList.add('active');
+                } 
+                
+                else {
+                    createDesktopBoard();
+                }
+            }, fadeDuration);
+
+            cardState++;
+        }
+    };
 }
 
 function createCategoryButtons() {
@@ -264,4 +367,23 @@ function createQuestionButtons(category) {
     questionScreen.classList.add('active');
     categoryScreen.classList.remove('active');
     categoryScreen.classList.add('exitLeft');
+}
+
+// Function to determine window size
+function renderedLayout() {
+    return window.innerWidth >= mobileSize;
+}
+
+// Function to start the desktop version of the game.
+function startDesktopGame() {
+    createDesktopBoard();
+    desktopBoardScreen.classList.remove('inactive');
+    desktopBoardScreen.classList.add('active');
+}
+
+// Function to start the mobile version of the game.
+function startMobileGame() {
+    createCategoryButtons();
+    categoryScreen.classList.remove('inactive');
+    categoryScreen.classList.add('active');
 }

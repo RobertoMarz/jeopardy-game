@@ -1,6 +1,6 @@
 body {
     font-family: 'Libre Baskerville', Arial, sans-serif;
-    background-color: #123f77;
+    background-color: #071A52;
     margin: 0;
     padding: 0;
     overflow:hidden;
@@ -8,7 +8,7 @@ body {
 
 header h1 {
     font-family: 'Bree Serif', serif;
-    color: #f5db37;
+    color: #EAF2FF;
     text-align: center;
     font-size: 3em;
     margin-top: 20px;
@@ -16,7 +16,7 @@ header h1 {
 
 h2 {
     font-family: 'Bree Serif', serif;
-    color: #f5db37;
+    color: #EAF2FF;
     text-align: center;
     font-size: 1.5em;
     margin: 0;
@@ -25,7 +25,7 @@ h2 {
 .welcomeMessage, .howToPlayScreen p, .finalJeopardyScreen p {
     text-align: center;
     font-size: 0.8em;
-    color: #f5db37;
+    color: #EAF2FF;
     margin: 20px 20px;
     max-width: 600px;
     
@@ -68,18 +68,18 @@ h2 {
 }
 
 .mainScreenButtons button, #backButton {
-    background-color: #115ff4;
-    color: #f5db37;
-    border-color: black;
+    background-color: #123DAA;
+    color: #EAF2FF;
+    border: 2px solid #0A1438;
     border-radius: 5px;
     padding: 15px 30px;
     font-size: 1.2em;
 }
 
 .categoryScreen button {
-    background-color: #115ff4;
-    color: #f5db37;
-    border-color: black;
+    background-color: #123DAA;
+    color: #EAF2FF;
+    border: 2px solid #0A1438;
     border-radius: 5px;
     padding: 15px 30px;
     font-size: 1.2em;
@@ -87,9 +87,9 @@ h2 {
 }
 
 .questionScreen button {
-    background-color: #115ff4;
-    color: #f5db37;
-    border-color: black;
+    background-color: #123DAA;
+    color: #EAF2FF;
+    border: 2px solid #0A1438;
     border-radius: 5px;
     padding: 15px 30px;
     font-size: 1.2em;
@@ -97,13 +97,17 @@ h2 {
 }
 
 .finalJeopardyScreen button {
-    background-color: #115ff4;
-    color: #f5db37;
-    border-color: black;
+    background-color: #123DAA;
+    color: #EAF2FF;
+    border: 2px solid #0A1438;
     border-radius: 5px;
     padding: 15px 30px;
     font-size: 1.2em;
     width: 300px;
+}
+
+.mainScreenButtons button:hover, #backButton:hover, .categoryScreen button:hover, .questionScreen button:hover, .finalJeopardyScreen button:hover {
+    background-color: #1D4ED8;
 }
 
 .categoryScreen {
@@ -151,13 +155,14 @@ h2 {
 
 .completedClue {
     text-decoration: line-through;
-    opacity: 0.6;
+    opacity: 0.5;
+    color: #C7D6F5;
 }
 
 #spinner {
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.45);
+    background-color: rgba(0, 0, 0, 0.55);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -171,7 +176,7 @@ h2 {
 .loader {
     width: 100px;
     height: 100px;
-    border: 6px solid #f5db37;
+    border: 6px solid #EAF2FF;
     border-top: 6px solid transparent;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
@@ -187,3 +192,130 @@ h2 {
     }
 }
 
+@media (min-width: 900px) {
+
+    header h1 {
+        font-size: 5em;
+    }
+
+    h2 {
+        font-size: 2em;
+    }
+
+    .categoryColumn h2 {
+        width: clamp(140px, 15vw, 350px);
+        min-height: 4.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        line-height: 1.2;
+        margin: 0;
+    }
+
+    .desktopBoardScreen {
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .welcomeMessage, .howToPlayScreen p, .finalJeopardyScreen p {
+        font-size: 1em;
+        margin: 20px 20px;
+        max-width: 80%;
+    }
+
+    .desktopBoardScreen {
+        display: flex;
+        flex-direction: row;
+        padding: 20px;
+        box-sizing: border-box;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        transition: transform 0.4s ease;
+    }
+
+    .categoryColumn {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .desktopBoardScreen button {
+        background-color: #123DAA;
+        color: #EAF2FF;
+        border: 2px solid #0A1438;
+        border-radius: 5px;
+        padding: 5px 10px;
+        font-size: clamp(1rem, 1.8vw, 2rem);
+        width: clamp(140px, 15vw, 350px);
+        height: clamp(90px, 12vw, 150px);
+    }
+
+    .mainScreenButtons button, #backButton {
+        background-color: #123DAA;
+        color: #EAF2FF;
+        border: 2px solid #0A1438;
+        border-radius: 5px;
+        padding: 5px 10px;
+        font-size: 2em;
+        width: 300px;
+        height: 100px;
+    }
+
+    .desktopBoardScreen button:hover {
+        background-color: #1D4ED8;
+    }
+
+    #desktopQuestion {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.55);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #desktopQuestion.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .question {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 80%;
+        max-width: 1800px;
+        height: 80%;
+        max-height: 800px;
+        background-color: #123DAA;
+        color: #EAF2FF;
+        border-radius: 20px;
+        font-size: clamp(1.25rem, 2.5vw, 3rem);
+        padding: clamp(24px, 5vw, 100px);
+        text-align: center;
+        box-sizing: border-box;
+        transform: scale(1);
+        transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    #desktopQuestion.hidden .question {
+        transform: scale(0.96);
+        opacity: 0;
+    }
+
+}
