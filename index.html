@@ -44,8 +44,25 @@
             <!-- How to play screen -->
             <h2>How to Play</h2>
             <p>
-                In Jeopardy!, players take turns selecting questions from a game board that consists of various categories and point values. Each question is worth a certain number of points, and players must answer the question correctly to earn those points. The player with the most points at the end of the game wins!
+                Welcome to Jeopardy! Start a new game to begin. 
             </p>
+            <p>
+                On <em>mobile</em>, choose a category first, then select a clue value. Tap
+                the clue once to reveal the question, tap again to reveal the answer, and complete all clues in a category to finish
+                it.
+            </p>
+            <p>
+                On <em>desktop</em>, the full board is shown at once. Click any clue value to open the question card, click the card
+                again to reveal the answer, and click once more to close it and mark that clue as completed.
+            </p>
+            <p>
+                Completed clues can no
+                longer be selected. Finish every category to complete the game and reach the final screen.
+            </p>
+            <p>
+                Good luck, and have fun playing!
+            </p>
+
             <button id="backButton">Back</button>
         </div>
 
@@ -71,7 +88,11 @@
         <div id="spinner" class="hidden">
             <div class="loader"></div>
         </div>
-        
+        <div class="bottomButtons hidden">
+                <!-- Container for the reset and save buttons -->
+                <button id="resetGame">Reset Game</button>
+                <button id="saveGame">Save Game</button>
+        </div>
     </main>
 </body>
 <script src="https://unpkg.com/axios/dist/axios.js"></script>

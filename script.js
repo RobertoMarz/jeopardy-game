@@ -3,6 +3,9 @@ const loadGameButton = document.querySelector('#loadGame');
 const howToPlayButton = document.querySelector('#howToPlay');
 const backButton = document.querySelector('#backButton');
 const backToMainButton = document.querySelector('#backToMain');
+const bottomButtons = document.querySelector('.bottomButtons');
+const resetGameButton = document.querySelector('#resetGame');
+const saveGameButton = document.querySelector('#saveGame');
 const app = document.querySelector('#app');
 const spinner = document.querySelector('#spinner');
 const mainScreen = document.querySelector('.mainScreen');
@@ -18,6 +21,7 @@ const NUMBER_OF_CATEGORIES = 6;
 const NUMBER_OF_CLUES_PER_CATEGORY = 5;
 const fadeDuration = 350;
 const mobileSize = 900;
+const gameSave= 'jeopardyGameSave';
 let clueInProgress = false;
 let categories = [];
 
@@ -41,14 +45,16 @@ newGameButton.addEventListener('click', async (e) => {
     
     finally {
         spinner.classList.add('hidden');
+        bottomButtons.classList.remove('hidden');
     }
 });
 
 loadGameButton.addEventListener('click', (e) => {
     e.preventDefault();
-    alert('This feature is not yet implemented. Please start a new game.');
-}
-);
+    spinner.classList.remove('hidden');
+    loadGameFromLocalStorage();
+    spinner.classList.add('hidden');
+});
 
 howToPlayButton.addEventListener('click', (e) => {
     e.preventDefault();
@@ -72,6 +78,7 @@ backButton.addEventListener('click', (e) => {
 backToMainButton.addEventListener('click', (e) => {
     e.preventDefault();
     categories = [];
+    clueInProgress = false;
     // Move the final jeopardy, category, and question screens out and the main screen back in.
     finalJeopardyScreen.classList.remove('active', 'exitLeft');
     finalJeopardyScreen.classList.add('inactive');
@@ -86,6 +93,32 @@ backToMainButton.addEventListener('click', (e) => {
     desktopBoardScreen.classList.remove('active', 'exitLeft');
     desktopBoardScreen.classList.add('inactive');
     desktopQuestion.classList.add('hidden');
+});
+
+resetGameButton.addEventListener('click', (e) => {
+    // Resets the game and clear all data to ensure fresh start.
+    e.preventDefault();
+    categories = [];
+    clueInProgress = false;
+    finalJeopardyScreen.classList.remove('active', 'exitLeft');
+    finalJeopardyScreen.classList.add('inactive');
+    categoryScreen.classList.remove('active', 'exitLeft');
+    categoryScreen.classList.add('inactive');
+    questionScreen.classList.remove('active', 'exitLeft');
+    questionScreen.classList.add('inactive');
+    howToPlayScreen.classList.remove('active', 'exitLeft');
+    howToPlayScreen.classList.add('inactive');
+    mainScreen.classList.remove('inactive', 'exitLeft');
+    mainScreen.classList.add('active');
+    desktopBoardScreen.classList.remove('active', 'exitLeft');
+    desktopBoardScreen.classList.add('inactive');
+    desktopQuestion.classList.add('hidden');
+    bottomButtons.classList.add('hidden');
+});
+
+saveGameButton.addEventListener('click', (e) => {
+    e.preventDefault();
+    saveGameToLocalStorage();
 });
 
 async function getCategoryIds() {
@@ -196,6 +229,12 @@ function createDesktopBoard() {
             }
             // When the button is clicked, create a question card for the clue and show the desktop question screen.
             clueButton.addEventListener('click', () => {
+                if (clueInProgress || clue.completed) {
+                    return;
+                }
+
+                clueInProgress = true;
+                bottomButtons.classList.add('hidden');
                 createQuestionCard(clue, category);
                 desktopQuestion.classList.remove('hidden');
             });
@@ -243,13 +282,16 @@ function createQuestionCard(clue, category) {
                     desktopBoardScreen.classList.add('exitLeft');
                     finalJeopardyScreen.classList.remove('inactive');
                     finalJeopardyScreen.classList.add('active');
+                    bottomButtons.classList.add('hidden');
                 } 
                 
                 else {
                     createDesktopBoard();
+                    bottomButtons.classList.remove('hidden');
                 }
-            }, fadeDuration);
 
+                clueInProgress = false;
+            }, fadeDuration);
             cardState++;
         }
     };
@@ -269,6 +311,7 @@ function createCategoryButtons() {
         const categoryButton = document.createElement('button');
         categoryButton.textContent = category.title;
         categoryButton.addEventListener('click', () => {
+            bottomButtons.classList.add('hidden');
             createQuestionButtons(category);
         });
         categoryScreen.appendChild(categoryButton);
@@ -355,6 +398,7 @@ function createQuestionButtons(category) {
                     questionScreen.classList.add('inactive');
                     categoryScreen.classList.remove('exitLeft');
                     categoryScreen.classList.add('active');
+                    bottomButtons.classList.remove('hidden');
                 }
             }
         });
@@ -386,4 +430,66 @@ function startMobileGame() {
     createCategoryButtons();
     categoryScreen.classList.remove('inactive');
     categoryScreen.classList.add('active');
+}
+
+function saveGameToLocalStorage() {
+    // Create an object to hold the data we want to save.
+    const saveData = {
+        categories: categories,
+    };
+    // Save the data to local storage as a string.
+    localStorage.setItem(gameSave, JSON.stringify(saveData));
+    alert('Game saved successfully!');
+}
+
+function loadGameFromLocalStorage() {
+    // Get the saved game data from local storage.
+    const savedGame = localStorage.getItem(gameSave);
+
+    // If there is no saved game data, alert the user
+    if (!savedGame) {
+        alert('No saved game found.');
+        return;
+    }
+
+    // Try to load game data, if there is an error tell the user.
+    try {
+        // Parse the saved game data from a string back into an object.
+        const parsedGame = JSON.parse(savedGame);
+        // Validate the parsed game data to ensure it has the expected structure.
+        if (!parsedGame.categories || !Array.isArray(parsedGame.categories) || parsedGame.categories.length === 0) {
+            alert('Saved game data is invalid.');
+            return;
+        }
+        // Load the game data into the appropriate variables and render the UI to the loaded game state.
+        categories = parsedGame.categories;
+        finalJeopardyScreen.classList.remove('active', 'exitLeft');
+        finalJeopardyScreen.classList.add('inactive');
+        categoryScreen.classList.remove('active', 'exitLeft');
+        categoryScreen.classList.add('inactive');
+        questionScreen.classList.remove('active', 'exitLeft');
+        questionScreen.classList.add('inactive');
+        howToPlayScreen.classList.remove('active', 'exitLeft');
+        howToPlayScreen.classList.add('inactive');
+        desktopBoardScreen.classList.remove('active', 'exitLeft');
+        desktopBoardScreen.classList.add('inactive');
+        desktopQuestion.classList.add('hidden');
+        mainScreen.classList.remove('active', 'inactive');
+        mainScreen.classList.add('exitLeft');
+        bottomButtons.classList.remove('hidden');
+
+        // Render game based on saved layout mode
+        if (renderedLayout()) {
+            startDesktopGame();
+        } 
+        
+        else {
+            startMobileGame();
+        }
+    } 
+    
+    catch (error) {
+        console.error('Error loading saved game:', error);
+        alert('Could not load the saved game.');
+    }
 }
