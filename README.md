@@ -2,6 +2,9 @@
 
 A responsive Jeopardy-style trivia game built with **HTML, CSS, and vanilla JavaScript**. The project fetches live category and clue data from an external API, supports both **mobile and desktop gameplay**, and includes **localStorage-based save/load functionality** so a player can continue progress later.
 
+## Live Demo
+Link: https://robertomarz.github.io/jeopardy-game/
+
 ## Overview
 
 This project started as a mobile-first interface and evolved into a fully responsive trivia experience with separate gameplay flows for smaller and larger screens. On mobile, players move through category and clue screens. On desktop, the full game board is rendered at once and clues open in a centered modal-style question card. The game tracks completed clues and categories, transitions to a completion screen when all categories are cleared, and allows the current game state to be saved and loaded from localStorage.
