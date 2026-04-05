@@ -260,7 +260,7 @@ function createQuestionCard(clue, category) {
     // When the question card is clicked, update the text on the card to show the answer, then mark the clue as completed and update the desktop board.
     desktopBoardQuestion.onclick = () => {
         if (cardState === 0) {
-            questionText.textContent = clue.answer;
+            questionText.innerHTML = clue.answer;
             cardState++;
         }
 
@@ -373,7 +373,7 @@ function createQuestionButtons(category) {
             }
 
             else if (buttonState === 1) {
-                questionButton.textContent = clue.answer;
+                questionButton.innerHTML = clue.answer;
                 buttonState++;
             }
 

@@ -238,6 +238,17 @@ h2 {
         gap: 20px;
     }
 
+    .mainScreenButtons {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin-top: 20px;
+        padding: 10px 20px;
+
+    }
+
     .categoryColumn h2 {
         width: clamp(140px, 15vw, 350px);
         min-height: 4.5rem;
